@@ -277,7 +277,7 @@
             $codigo=$this->getCodUsuario($nick);
             
 			//establecer el metodo de encriptado
-            $contrasena= password_hash($contrasena, PASSWORD_BCRYPT);
+            //$contrasena= password_hash($contrasena, PASSWORD_BCRYPT);
 
             if ($this->_usuarios[$codigo]["contrasenia"]!=$contrasena)
                  return false;
