@@ -1,6 +1,6 @@
 <?php
 
-function paginaError($mensaje)
+function paginaError(string $mensaje)
 {
   header("HTTP/1.0 404 $mensaje");
   inicioCabecera("PRACTICA");
@@ -10,12 +10,12 @@ function paginaError($mensaje)
   echo $mensaje;
   echo "<br />\n";
   echo "<br />\n";  echo "<br />\n";
-  echo "<a href='/aplicacion/personalizar/index.php'>Ir a la pagina principal</a>\n";
+  echo "<a href='/index.php'>Ir a la pagina principal</a>\n";
   
   finCuerpo();  
 }
 
-function inicioCabecera($titulo)
+function inicioCabecera(string $titulo)
 {
 ?>
 <!DOCTYPE html>
@@ -41,7 +41,7 @@ function inicioCabecera($titulo)
 <?php
 }
 
-function finCabecera()
+function finCabecera(): void
 {
 ?>
     </head>
@@ -62,7 +62,17 @@ function inicioCuerpo(string $cabecera, array $ubicacion)
             </header>
             
             <div id="barraLogin">
-                
+                <?php 
+                if($acceso->hayUsuario()){?>
+                    <p>Conectado como <?php echo $acceso->getNombre()?>
+                    <a href="/aplicacion/acceso/logout.php">Cerrar sesión</a></p>
+                <?php
+                }
+                else{
+                    ?>
+                    <p>Sin usuario <a href="/aplicacion/acceso/login.php">Iniciar sesión</a></p>
+                    <?php 
+                } ?>
             </div>
             <div id="barraMenu">
                 <div id="imagenHome">
@@ -72,6 +82,17 @@ function inicioCuerpo(string $cabecera, array $ubicacion)
                 </div>
                 <ul>
                     <li><a href="/index.php">Inicio</a></li>
+                    <?php if ($acceso->hayUsuario()) { ?>
+                        <li><a href="/aplicacion/personalizar/index.php">Pag Color</a></li>
+                        <li><a href="/aplicacion/texto/verTextos.php">Ver Textos</a></li>
+                    <?php 
+                    } 
+                    ?>
+                    <?php if ($acceso->puedePermiso(2)) { ?>
+                        <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
+                    <?php
+                    } 
+                    ?>
                  </ul> 
                 
             </div>
@@ -93,8 +114,7 @@ function inicioCuerpo(string $cabecera, array $ubicacion)
                     if (isset($elemento["ADICIONAL"])) {
                         echo "&nbsp;&nbsp;" . $elemento["ADICIONAL"];
                     }
-                    
-                    echo "&nbsp;&nbsp;";
+
 
                     // //otra solución
                     // if(isset($elemento["ENLACE"])){
