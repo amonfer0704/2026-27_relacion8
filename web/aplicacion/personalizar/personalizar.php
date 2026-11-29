@@ -14,11 +14,11 @@ $barra = [
         "ENLACE" => "/index.php"
     ],
     [
-        "TEXTO" => "personalizar",
+        "TEXTO" => "Pag. colores",
         "ENLACE" => "/aplicacion/personalizar/index.php",
     ],
     [
-        "TEXTO" => "personalizar",
+        "TEXTO" => "Personalizar",
     ]
 ];
 /**
@@ -125,8 +125,11 @@ function cabecera(string $colorTexto, string $colorFondo)
  */
 function cuerpo(array $datos, array $errores, bool $correcto)
 {
-
+    if($correcto){
+        echo "<p>Colores guardados correctamente</p>";
+    }
 ?>
+
     <form action ="/aplicacion/personalizar/personalizar.php" method="post">
         <label for="colorTexto">Color del texto</label>
         <br>
@@ -144,7 +147,7 @@ function cuerpo(array $datos, array $errores, bool $correcto)
         </select>
         <?php 
         if(isset($errores["colorTexto"])){
-            echo $errores["colorTexto"];
+            echo "<div class='error'>" . $errores["colorTexto"] . "</div>";
         }
         ?>
         <br>
@@ -164,7 +167,7 @@ function cuerpo(array $datos, array $errores, bool $correcto)
         </select>
         <?php 
         if(isset($errores["colorFondo"])){
-            echo $errores["colorFondo"];
+            echo "<div class='error'>" . $errores["colorFondo"] . "</div>";
         }
         ?>
         <br><br>

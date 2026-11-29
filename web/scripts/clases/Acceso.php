@@ -167,5 +167,28 @@ class Acceso {
         
         return $this->_nombre; 
     }    
+
+    /**
+     * Métodos mágicos, deshabilitada por defecto
+     */
+    public function __set(string $name, mixed $value)
+    {
+        throw new \Exception("No existe la propiedad $name");
+    }
+
+    public function __get(string $name)
+    {
+        throw new \Exception("No existe la propiedad $name");
+    }
+
+    public function __isset(string $name)
+    {
+        throw new \Exception("No existe la propiedad $name");
+    }
+
+    public function __unset(string $name)
+    {
+        throw new \Exception("No existe la propiedad $name");
+    }
     
 }

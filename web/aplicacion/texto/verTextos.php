@@ -11,11 +11,7 @@ $barra = [
         "ENLACE" => "/index.php"
     ],
     [
-        "TEXTO" => "personalizar",
-        "ENLACE" => "/aplicacion/personalizar/index.php",
-    ],
-    [
-        "TEXTO" => "ver textos",
+        "TEXTO" => "Ver textos",
     ]
 ];
 
@@ -26,6 +22,7 @@ if(!$acceso->hayUsuario()){
     header("Location: /aplicacion/acceso/login.php");
     exit;
 }
+
 
 /**
  * Variable textos guardados en la sesión

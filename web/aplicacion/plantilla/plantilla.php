@@ -64,14 +64,13 @@ function inicioCuerpo(string $cabecera, array $ubicacion)
             <div id="barraLogin">
                 <?php 
                 if($acceso->hayUsuario()){?>
-                    Conectado como <?php echo $acceso->getNombre()?>
-
-                <a href="/aplicacion/acceso/logout.php">Cerrar</a>
+                    <p>Conectado como <?php echo $acceso->getNombre()?>
+                    <a href="/aplicacion/acceso/logout.php">Cerrar sesión</a></p>
                 <?php
                 }
                 else{
                     ?>
-                    <a href="/aplicacion/acceso/login.php">Iniciar sesión</a>
+                    <p>Sin usuario <a href="/aplicacion/acceso/login.php">Iniciar sesión</a></p>
                     <?php 
                 } ?>
             </div>
@@ -89,7 +88,7 @@ function inicioCuerpo(string $cabecera, array $ubicacion)
                     <?php 
                     } 
                     ?>
-                    <?php if ($acceso->puedePermiso(1)) { ?>
+                    <?php if ($acceso->puedePermiso(2)) { ?>
                         <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
                     <?php
                     } 

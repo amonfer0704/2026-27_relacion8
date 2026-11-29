@@ -11,7 +11,7 @@ $barra = [
         "ENLACE" => "/index.php"
     ],
     [
-        "TEXTO" => "login",
+        "TEXTO" => "Login",
     ]
 ];
 
@@ -55,7 +55,7 @@ if(isset($_POST["enviar"])){
     if($usuario === ""){
         $errores["usuario"] = "El usuario es obligatorio";
     }
-    if(!validaCadena($usuario, 100, "")){
+    else if(!validaCadena($usuario, 100, "")){
         $errores["usuario"] = "El usuario no puede ser tan largo";
     }
 
@@ -63,7 +63,7 @@ if(isset($_POST["enviar"])){
     if($contrasenia === ""){
         $errores["contrasenia"] = "La contraseña es obligatoria";
     }
-    if(!validaCadena($contrasenia, 100, "")){
+    else if(!validaCadena($contrasenia, 100, "")){
         $errores["contrasenia"] = "La contraseña no puede ser tan largo";
     }
 
@@ -97,7 +97,7 @@ finCuerpo();
 // **********************************************************
 
 //vista
-function cabecera(string $colorTexto, string $colorFondo) 
+function cabecera(string $colorTexto, string $colorFondo): void
 {
     ?>
     <style>
@@ -117,7 +117,7 @@ function cabecera(string $colorTexto, string $colorFondo)
  * @param array $errores Errores de validación y de login
  * @return void
  */
-function cuerpo(array $datos, array $errores)
+function cuerpo(array $datos, array $errores): void
 {
 ?>
     
@@ -139,7 +139,7 @@ function cuerpo(array $datos, array $errores)
  * @param array $errores Errores de validación de los campos
  * @return void
  */
-function formulario(array $datos, array $errores){
+function formulario(array $datos, array $errores): void{
     ?>
     <form action="/aplicacion/acceso/login.php" method="post">
         <label for="usuario">Usuario</label>
@@ -147,7 +147,7 @@ function formulario(array $datos, array $errores){
         <input type="text" id="usuario" name="usuario" value = "<?php echo $datos["usuario"]?>">
         <?php
         if(isset($errores["usuario"])){
-            echo $errores["usuario"];
+            echo "<div class='error'>" . $errores["usuario"] . "</div>";
         }
         ?>
         <br>
@@ -156,7 +156,7 @@ function formulario(array $datos, array $errores){
         <input type="password" id="contrasenia" name="contrasenia">
         <?php 
         if(isset($errores["contrasenia"])){
-            echo $errores["contrasenia"];
+            echo "<div class='error'>" . $errores["contrasenia"] . "</div>";
         }
         ?>
         <br>

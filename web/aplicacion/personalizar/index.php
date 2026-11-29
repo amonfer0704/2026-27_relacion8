@@ -8,6 +8,9 @@ include_once(dirname(__FILE__) . "/../../cabecera.php");
 $barra = [
     [
         "TEXTO" => "index",
+    ],
+    [
+        "TEXTO" => "Pag. colores",
     ]
 ];
 
